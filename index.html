@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astana Hotel — Уютный отель в Астане</title>
+  <meta name="description" content="Astana Hotel — доступный и чистый отель в Астане. Удобные номера, бесплатный Wi-Fi, парковка. Лучшая цена гарантирована." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #2A7FBA;
+      --accent-light: #4FA3D8;
+      --accent-dark: #1A5F90;
+      --dark: #1E2D3D;
+      --dark-2: #243444;
+      --white: #FFFFFF;
+      --gray-50: #F6F8FA;
+      --gray-100: #EDF0F3;
+      --gray-300: #B8C4CE;
+      --gray-500: #7A8E9D;
+      --gray-700: #445565;
+      --text: #263340;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.09);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 40px; display: flex; align-items: center;
+      justify-content: space-between; height: 68px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .navbar.scrolled {
+      background: rgba(30, 45, 61, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .nav-logo { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo span:first-child {
+      font-family: 'Playfair Display', serif; font-size: 21px;
+      font-weight: 700; color: var(--accent-light); letter-spacing: 2px;
+    }
+    .nav-logo span:last-child {
+      font-size: 10px; color: var(--gray-300); letter-spacing: 4px; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82); text-decoration: none; font-size: 13px;
+      font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-light); }
+    .nav-cta {
+      background: var(--accent) !important; color: #fff !important;
+      padding: 9px 22px; border-radius: 6px; font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--accent-dark) !important; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(20,35,50,0.6) 0%, rgba(20,35,50,0.4) 50%, rgba(20,35,50,0.75) 100%),
+        url('https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1800&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      padding: 120px 24px 80px; position: relative;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(42,127,186,0.2); border: 1px solid rgba(42,127,186,0.4);
+      color: var(--accent-light); font-size: 12px; letter-spacing: 3px;
+      text-transform: uppercase; padding: 7px 18px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .hero-stars { display: flex; justify-content: center; gap: 4px; margin-bottom: 14px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 76px); font-weight: 700;
+      color: #fff; line-height: 1.1; margin-bottom: 18px; max-width: 760px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent-light); }
+    .hero p {
+      font-size: clamp(14px, 2vw, 17px); color: rgba(255,255,255,0.78);
+      max-width: 520px; line-height: 1.7; margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 56px; }
+
+    /* ── BOOKING BAR ── */
+    .booking-bar {
+      background: #fff; border-radius: 14px; padding: 24px 28px;
+      display: flex; gap: 16px; align-items: flex-end;
+      box-shadow: var(--shadow-lg); max-width: 860px; width: 100%;
+    }
+    .booking-field { flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 5px; }
+    .booking-field label {
+      font-size: 10px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gray-500);
+    }
+    .booking-field input, .booking-field select {
+      border: 1.5px solid var(--gray-100); border-radius: 8px;
+      padding: 9px 12px; font-size: 14px; font-family: 'Inter', sans-serif;
+      color: var(--text); background: var(--gray-50); outline: none; transition: border-color 0.2s;
+    }
+    .booking-field input:focus, .booking-field select:focus { border-color: var(--accent); }
+    .btn-book {
+      background: var(--accent); color: #fff; border: none;
+      padding: 11px 28px; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.5px; border-radius: 8px; cursor: pointer;
+      transition: background 0.2s, transform 0.15s; white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-book:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.45); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(79,163,216,0.8), transparent);
+      animation: scrollDown 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      padding: 13px 30px; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.5px; border-radius: 8px; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      padding: 13px 30px; font-size: 14px; font-weight: 500;
+      border-radius: 8px; text-decoration: none; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 40px; }
+    .section-label {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+      color: var(--dark); line-height: 1.2; margin-bottom: 14px;
+    }
+    .section-subtitle { font-size: 15px; color: var(--gray-500); line-height: 1.7; max-width: 520px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── STATS ── */
+    .stats { background: var(--dark); padding: 0; }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-item {
+      padding: 48px 36px; border-right: 1px solid rgba(255,255,255,0.06); text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 700;
+      color: var(--accent-light); line-height: 1; margin-bottom: 6px;
+    }
+    .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-300); }
+
+    /* ── ABOUT ── */
+    .about { background: var(--gray-50); }
+    .about-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+    }
+    .about-images { position: relative; height: 460px; }
+    .about-img-main {
+      position: absolute; top: 0; left: 0; width: 74%; height: 83%;
+      object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    }
+    .about-img-accent {
+      position: absolute; bottom: 0; right: 0; width: 52%; height: 52%;
+      object-fit: cover; border-radius: var(--radius);
+      box-shadow: var(--shadow-lg); border: 5px solid #fff;
+    }
+    .about-badge {
+      position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+      background: var(--accent); color: #fff; width: 96px; height: 96px;
+      border-radius: 50%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      font-size: 13px; text-align: center; line-height: 1.3;
+      box-shadow: var(--shadow); z-index: 2;
+    }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px;
+    }
+    .about-feature { display: flex; gap: 12px; align-items: flex-start; }
+    .about-feature-icon {
+      width: 38px; height: 38px; background: rgba(42,127,186,0.1);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; font-size: 17px;
+    }
+    .about-feature h4 { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
+    .about-feature p { font-size: 12px; color: var(--gray-500); }
+
+    /* ── ROOMS ── */
+    .rooms { background: var(--white); }
+    .rooms-header {
+      max-width: 1200px; margin: 0 auto 48px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .rooms-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .room-card {
+      border-radius: 14px; overflow: hidden; background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--gray-100);
+    }
+    .room-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .room-card.featured { grid-column: span 2; }
+    .room-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .room-card.featured .room-img { aspect-ratio: 16/9; }
+    .room-body { padding: 22px; }
+    .room-type { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+    .room-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; color: var(--dark); margin-bottom: 7px; }
+    .room-desc { font-size: 13px; color: var(--gray-500); line-height: 1.6; margin-bottom: 14px; }
+    .room-amenities { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .amenity-tag {
+      display: flex; align-items: center; gap: 4px; font-size: 11px;
+      color: var(--gray-700); background: var(--gray-50);
+      padding: 4px 9px; border-radius: 100px;
+    }
+    .room-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--gray-100); padding-top: 14px;
+    }
+    .price-from { font-size: 11px; color: var(--gray-500); }
+    .price-val { font-size: 21px; font-weight: 700; color: var(--dark); }
+    .price-val span { font-size: 12px; color: var(--gray-500); font-weight: 400; }
+    .btn-room {
+      background: transparent; border: 1.5px solid var(--accent);
+      color: var(--accent-dark); padding: 8px 18px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: background 0.2s, color 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .btn-room:hover { background: var(--accent); color: #fff; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--dark); }
+    .services .section-title { color: #fff; }
+    .services .section-subtitle { color: rgba(255,255,255,0.5); }
+    .services-header {
+      max-width: 1200px; margin: 0 auto 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end;
+    }
+    .services-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 28px 20px; text-align: center;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .service-card:hover {
+      background: rgba(42,127,186,0.1); border-color: rgba(42,127,186,0.35);
+      transform: translateY(-4px);
+    }
+    .service-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .service-name {
+      font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600;
+      color: #fff; margin-bottom: 7px;
+    }
+    .service-desc { font-size: 12px; color: rgba(255,255,255,0.48); line-height: 1.6; }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--white); padding-bottom: 0; }
+    .gallery-header { max-width: 1200px; margin: 0 auto 44px; text-align: center; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 210px); gap: 4px;
+    }
+    .gallery-item { overflow: hidden; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-overlay {
+      position: absolute; inset: 0; background: rgba(30,45,61,0);
+      display: flex; align-items: center; justify-content: center; transition: background 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(30,45,61,0.35); }
+    .gallery-overlay span { color: #fff; font-size: 26px; opacity: 0; transition: opacity 0.3s; }
+    .gallery-item:hover .gallery-overlay span { opacity: 1; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--gray-50); }
+    .testimonials-header { max-width: 1200px; margin: 0 auto 48px; text-align: center; }
+    .reviews-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    }
+    .review-card {
+      background: #fff; border-radius: 14px; padding: 28px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06); border: 1px solid var(--gray-100); position: relative;
+    }
+    .review-quote {
+      font-size: 52px; line-height: 1; color: var(--accent); opacity: 0.2;
+      font-family: 'Playfair Display', serif; position: absolute; top: 14px; right: 20px;
+    }
+    .review-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+    .review-stars svg { width: 15px; height: 15px; fill: var(--accent); }
+    .review-text {
+      font-size: 14px; color: var(--gray-700); line-height: 1.7;
+      margin-bottom: 20px; font-style: italic;
+    }
+    .reviewer { display: flex; align-items: center; gap: 11px; }
+    .reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .reviewer-name { font-weight: 600; font-size: 13px; color: var(--dark); }
+    .reviewer-origin { font-size: 11px; color: var(--gray-500); }
+
+    /* ── LOCATION ── */
+    .location { background: var(--white); }
+    .location-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+    }
+    .location-map { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); height: 400px; }
+    .location-map iframe { width: 100%; height: 100%; border: none; display: block; }
+    .contact-items { display: flex; flex-direction: column; gap: 22px; margin: 28px 0; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon {
+      width: 42px; height: 42px; background: rgba(42,127,186,0.09);
+      border-radius: 9px; display: flex; align-items: center;
+      justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+    .contact-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-500); margin-bottom: 3px; }
+    .contact-value { font-size: 14px; font-weight: 500; color: var(--dark); }
+    .contact-value a { color: var(--dark); text-decoration: none; }
+    .contact-value a:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); padding: 64px 40px 28px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 44px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 28px;
+    }
+    .footer-brand p {
+      font-size: 13px; color: rgba(255,255,255,0.42); line-height: 1.7;
+      margin-top: 14px; max-width: 260px;
+    }
+    .footer-col h4 {
+      font-size: 10px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent-light); margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a { font-size: 13px; color: rgba(255,255,255,0.48); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-newsletter input {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+      padding: 11px 14px; font-size: 13px; color: #fff;
+      margin-bottom: 9px; outline: none; font-family: 'Inter', sans-serif;
+    }
+    .footer-newsletter input::placeholder { color: rgba(255,255,255,0.28); }
+    .footer-newsletter input:focus { border-color: var(--accent); }
+    .btn-subscribe {
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      padding: 11px; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.5px; border-radius: 8px; cursor: pointer;
+      font-family: 'Inter', sans-serif; transition: background 0.2s;
+    }
+    .btn-subscribe:hover { background: var(--accent-dark); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.28); }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px); z-index: 2000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: #fff; border-radius: 18px; padding: 44px; max-width: 500px;
+      width: 90%; position: relative; transform: translateY(20px); transition: transform 0.3s;
+    }
+    .modal-overlay.active .modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; width: 30px; height: 30px;
+      border: none; background: var(--gray-100); border-radius: 50%;
+      cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center;
+    }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dark); margin-bottom: 6px; }
+    .modal p { font-size: 13px; color: var(--gray-500); margin-bottom: 26px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .form-group label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-700); }
+    .form-group input, .form-group select {
+      border: 1.5px solid var(--gray-100); border-radius: 8px; padding: 10px 12px;
+      font-size: 14px; font-family: 'Inter', sans-serif; outline: none;
+      transition: border-color 0.2s; color: var(--text);
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .btn-full { width: 100%; margin-top: 6px; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .btn-full.btn-primary { justify-content: center; padding: 14px; font-size: 14px; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px; background: var(--dark);
+      color: #fff; padding: 14px 22px; border-radius: 11px; font-size: 13px;
+      display: flex; align-items: center; gap: 9px;
+      box-shadow: var(--shadow-lg); transform: translateY(80px);
+      opacity: 0; transition: transform 0.4s, opacity 0.4s; z-index: 3000;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { color: var(--accent-light); font-size: 17px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 44px; }
+      .about-images { height: 340px; }
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+      .room-card.featured { grid-column: span 2; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .rooms-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .services-header { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 190px); }
+      .gallery-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 64px 20px; }
+      .navbar { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: rgba(30,45,61,0.98); padding: 20px; gap: 18px;
+      }
+      .burger { display: flex; }
+      .booking-bar { flex-direction: column; padding: 18px; }
+      .booking-field { min-width: unset; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .room-card.featured { grid-column: 1; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span>ASTANA</span>
+    <span>Hotel ★★</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#rooms">Номера</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal();return false;">Забронировать</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-stars">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#4FA3D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#4FA3D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FA3D8" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FA3D8" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FA3D8" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  </div>
+  <div class="hero-badge">★★ Отель экономкласса · Астана</div>
+  <h1>Чисто, удобно<br/>и по <em>доступной цене</em></h1>
+  <p>Уютный отель в центре Астаны для тех, кто ценит чистоту, комфорт и честную стоимость без лишних переплат</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary" onclick="openModal();return false;">
+      Забронировать номер
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#rooms" class="btn-outline">Посмотреть цены</a>
+  </div>
+  <div class="booking-bar">
+    <div class="booking-field">
+      <label>Заезд</label>
+      <input type="date" id="checkIn" />
+    </div>
+    <div class="booking-field">
+      <label>Выезд</label>
+      <input type="date" id="checkOut" />
+    </div>
+    <div class="booking-field">
+      <label>Гостей</label>
+      <select>
+        <option>1 гость</option>
+        <option selected>2 гостя</option>
+        <option>3 гостя</option>
+      </select>
+    </div>
+    <div class="booking-field">
+      <label>Тип номера</label>
+      <select>
+        <option>Одноместный</option>
+        <option>Двухместный</option>
+        <option>Семейный</option>
+      </select>
+    </div>
+    <button class="btn-book" onclick="openModal()">Найти</button>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Прокрутите вниз
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Лет работы</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Номеров</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Довольных гостей</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8.2</div>
+      <div class="stat-label">Рейтинг Booking.com</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-images">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=800&q=80" alt="Ресепшн отеля" />
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Чистый номер" />
+      <div class="about-badge">★★<br/>Эконом<br/>класс</div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">О нас</span>
+      <h2 class="section-title">Простой выбор для<br/>комфортного отдыха</h2>
+      <p class="section-subtitle">Astana Hotel — это небольшой семейный отель, где мы делаем ставку на чистоту, порядок и внимательный персонал. Без лишнего пафоса — всё необходимое для хорошего ночлега.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">📍</div>
+          <div>
+            <h4>Удобное расположение</h4>
+            <p>10 минут до центра, рядом остановки транспорта</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🧹</div>
+          <div>
+            <h4>Идеальная чистота</h4>
+            <p>Уборка номеров ежедневно, свежее бельё</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🚗</div>
+          <div>
+            <h4>Бесплатная парковка</h4>
+            <p>Охраняемая стоянка прямо у отеля</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🤝</div>
+          <div>
+            <h4>Дружелюбный персонал</h4>
+            <p>Ресепшн работает с 7:00 до 23:00</p>
+          </div>
+        </div>
+      </div>
+      <br/>
+      <a href="#rooms" class="btn-primary" style="margin-top:8px;display:inline-flex;">Посмотреть номера</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <span class="section-label">Размещение</span>
+      <h2 class="section-title">Наши номера</h2>
+    </div>
+    <p style="color:var(--gray-500);font-size:13px;max-width:260px;text-align:right;">Все номера убираются ежедневно. Цены включают завтрак.</p>
+  </div>
+  <div class="rooms-grid">
+
+    <!-- Одноместный -->
+    <div class="room-card">
+      <img class="room-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80" alt="Одноместный номер" />
+      <div class="room-body">
+        <div class="room-type">Одноместный</div>
+        <div class="room-name">Стандарт Single</div>
+        <div class="room-desc">Компактный уютный номер с одной кроватью — всё, что нужно для делового визита или короткой поездки.</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">📐 16 м²</span>
+          <span class="amenity-tag">🛏 Односпальная</span>
+          <span class="amenity-tag">📶 Wi-Fi</span>
+          <span class="amenity-tag">📺 ТВ</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="price-from">от</div>
+            <div class="price-val">5 500 <span>₸/ночь</span></div>
+          </div>
+          <a href="#" class="btn-room" onclick="openModal();return false;">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Двухместный (featured) -->
+    <div class="room-card featured">
+      <img class="room-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=80" alt="Двухместный номер" />
+      <div class="room-body">
+        <div class="room-type">🏅 Самый популярный</div>
+        <div class="room-name">Стандарт Double</div>
+        <div class="room-desc">Просторный номер для двоих с двуспальной кроватью, рабочим столом и всеми базовыми удобствами. Завтрак включён.</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">📐 22 м²</span>
+          <span class="amenity-tag">🛏 Двуспальная</span>
+          <span class="amenity-tag">📶 Wi-Fi</span>
+          <span class="amenity-tag">📺 ТВ</span>
+          <span class="amenity-tag">❄️ Кондиционер</span>
+          <span class="amenity-tag">🧊 Мини-холодильник</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="price-from">от</div>
+            <div class="price-val">8 900 <span>₸/ночь</span></div>
+          </div>
+          <a href="#" class="btn-room" onclick="openModal();return false;">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Twin -->
+    <div class="room-card">
+      <img class="room-img" src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=700&q=80" alt="Twin номер" />
+      <div class="room-body">
+        <div class="room-type">Twin</div>
+        <div class="room-name">Стандарт Twin</div>
+        <div class="room-desc">Две отдельные кровати — идеально для коллег в командировке или друзей.</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">📐 20 м²</span>
+          <span class="amenity-tag">🛏 2 кровати</span>
+          <span class="amenity-tag">📶 Wi-Fi</span>
+          <span class="amenity-tag">❄️ Кондиционер</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="price-from">от</div>
+            <div class="price-val">9 200 <span>₸/ночь</span></div>
+          </div>
+          <a href="#" class="btn-room" onclick="openModal();return false;">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Семейный -->
+    <div class="room-card">
+      <img class="room-img" src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt="Семейный номер" />
+      <div class="room-body">
+        <div class="room-type">Семейный</div>
+        <div class="room-name">Семейный номер</div>
+        <div class="room-desc">Большой номер для семьи с детьми: двуспальная кровать плюс раскладной диван.</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">📐 28 м²</span>
+          <span class="amenity-tag">🛏 +Диван</span>
+          <span class="amenity-tag">📶 Wi-Fi</span>
+          <span class="amenity-tag">🧒 Детская кроватка</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="price-from">от</div>
+            <div class="price-val">13 500 <span>₸/ночь</span></div>
+          </div>
+          <a href="#" class="btn-room" onclick="openModal();return false;">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <span class="section-label">Удобства</span>
+      <h2 class="section-title">Что входит<br/>в стоимость</h2>
+    </div>
+    <p class="section-subtitle">Мы не берём лишнего — всё базовое уже включено в цену номера</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📶</span>
+      <div class="service-name">Бесплатный Wi-Fi</div>
+      <div class="service-desc">Быстрый интернет во всех номерах и общих зонах</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚗</span>
+      <div class="service-name">Парковка</div>
+      <div class="service-desc">Бесплатная охраняемая парковка на территории</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🍳</span>
+      <div class="service-name">Завтрак</div>
+      <div class="service-desc">Континентальный завтрак с 7:00 до 10:00 включён</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧹</span>
+      <div class="service-name">Ежедневная уборка</div>
+      <div class="service-desc">Уборка и смена полотенец каждый день</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">👕</span>
+      <div class="service-name">Прачечная</div>
+      <div class="service-desc">Стирка и глажка одежды по запросу</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛎️</span>
+      <div class="service-name">Ресепшн</div>
+      <div class="service-desc">Работает с 7:00 до 23:00, поможем с любым вопросом</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">☕</span>
+      <div class="service-name">Чай и кофе</div>
+      <div class="service-desc">Электрочайник и чай/кофе в каждом номере</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧳</span>
+      <div class="service-name">Хранение багажа</div>
+      <div class="service-desc">Бесплатное хранение чемоданов в день заезда/выезда</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">Галерея</span>
+    <h2 class="section-title">Наш отель в фотографиях</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=900&q=80" alt="Ресепшн" />
+      <div class="gallery-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Номер" />
+      <div class="gallery-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Комната" />
+      <div class="gallery-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1566195992011-5f6b21e539aa?w=600&q=80" alt="Ванная" />
+      <div class="gallery-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&q=80" alt="Вид из окна" />
+      <div class="gallery-overlay"><span>+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-header">
+    <span class="section-label">Отзывы</span>
+    <h2 class="section-title">Что говорят наши гости</h2>
+    <p class="section-subtitle" style="margin:0 auto;text-align:center;">Реальные отзывы с Booking.com и 2GIS</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">Останавливался на 3 ночи по работе. Всё чисто, тихо, персонал приветливый. Завтрак скромный, но сытный. Парковка удобная. Соотношение цена/качество отличное!</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://i.pravatar.cc/100?img=12" alt="Серик" />
+        <div>
+          <div class="reviewer-name">Серик Ахметов</div>
+          <div class="reviewer-origin">Алматы, командировка</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2A7FBA" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">Хороший бюджетный вариант. Номер небольшой, но всё есть: Wi-Fi быстрый, телевизор, горячая вода. Администратор помогла с вызовом такси. Буду рекомендовать коллегам.</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://i.pravatar.cc/100?img=25" alt="Наталья" />
+        <div>
+          <div class="reviewer-name">Наталья Попова</div>
+          <div class="reviewer-origin">Павлодар</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">Остановились семьёй на выходные. Семейный номер просторный для своей цены. Детскую кроватку принесли сразу. Спокойный район, рядом магазины. Приятная поездка!</p>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://i.pravatar.cc/100?img=49" alt="Дамир" />
+        <div>
+          <div class="reviewer-name">Дамир Сейдалин</div>
+          <div class="reviewer-origin">Шымкент, семья</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="location" id="contact">
+  <div class="location-grid">
+    <div class="location-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d170607.83591707!2d71.2823!3d51.1801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x424585a60b921e09%3A0xa10c97be8def95c7!2z0JDRgdGC0LDQvdCwLCDQmtCw0LfQsNGF0YHRgtCw0L0!5e0!3m2!1sru!2skz!4v1700000000000!5m2!1sru!2skz"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Astana Hotel на карте">
+      </iframe>
+    </div>
+    <div class="location-info">
+      <span class="section-label">Контакты</span>
+      <h2 class="section-title">Как нас найти</h2>
+      <p class="section-subtitle">Мы находимся в жилом районе Астаны с хорошей транспортной доступностью.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Адрес</div>
+            <div class="contact-value">ул. Бейбитшілік, 18,<br/>Астана, Казахстан, 010000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Телефон</div>
+            <div class="contact-value"><a href="tel:+77172345678">+7 (7172) 34-56-78</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:info@astana-hotel.kz">info@astana-hotel.kz</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Режим работы</div>
+            <div class="contact-value">Заезд с 14:00 · Выезд до 12:00<br/>Ресепшн: 7:00 — 23:00</div>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn-primary" onclick="openModal();return false;">Забронировать номер</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--accent-light);letter-spacing:2px;">ASTANA</span>
+          <span style="font-size:10px;color:var(--gray-300);letter-spacing:4px;text-transform:uppercase;">Hotel ★★</span>
+        </div>
+        <p>Небольшой уютный отель в Астане для тех, кто ценит чистоту и доступные цены. Работаем с 2012 года.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#rooms">Номера и цены</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Информация</h4>
+        <ul>
+          <li><a href="#">Правила отеля</a></li>
+          <li><a href="#">Отмена брони</a></li>
+          <li><a href="#">Трансфер</a></li>
+          <li><a href="#">Вопрос-ответ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Спецпредложения</h4>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Ваш email" />
+          <button class="btn-subscribe" onclick="showToast('Вы подписаны на акции!')">Подписаться на скидки</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Astana Hotel. Все права защищены.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a class="social-link" href="#" title="WhatsApp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a class="social-link" href="#" title="Telegram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+        </a>
+        <a class="social-link" href="#" title="2GIS">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Забронировать номер</h3>
+    <p>Оставьте заявку — перезвоним в течение 30 минут</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Имя</label>
+        <input type="text" placeholder="Ваше имя" />
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" placeholder="+7 (777) 000-00-00" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Дата заезда</label>
+        <input type="date" id="modalCheckIn" />
+      </div>
+      <div class="form-group">
+        <label>Дата выезда</label>
+        <input type="date" id="modalCheckOut" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Тип номера</label>
+      <select>
+        <option>Стандарт Single — от 5 500 ₸</option>
+        <option>Стандарт Double — от 8 900 ₸</option>
+        <option>Стандарт Twin — от 9 200 ₸</option>
+        <option>Семейный — от 13 500 ₸</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Количество гостей</label>
+      <select>
+        <option>1 гость</option>
+        <option selected>2 гостя</option>
+        <option>3 гостя</option>
+      </select>
+    </div>
+    <button class="btn-primary btn-full" onclick="submitBooking()">Отправить заявку</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg">Заявка принята!</span>
+</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  const today = new Date();
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  const dayAfter = new Date(today); dayAfter.setDate(today.getDate() + 3);
+  const fmt = d => d.toISOString().split('T')[0];
+  document.getElementById('checkIn').value = fmt(tomorrow);
+  document.getElementById('checkOut').value = fmt(dayAfter);
+  document.getElementById('modalCheckIn').value = fmt(tomorrow);
+  document.getElementById('modalCheckOut').value = fmt(dayAfter);
+
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function submitBooking() {
+    closeModal();
+    showToast('Заявка принята! Перезвоним в течение 30 минут.');
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.room-card, .service-card, .review-card, .stat-item, .about-feature').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
